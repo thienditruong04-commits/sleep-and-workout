@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>How Does Sleep Change Your Workout?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 18px 12px;
+      background-color: #fdf6e3;
+      background-image:
+        linear-gradient(90deg, transparent 34px, #e89b9b 35px, #e89b9b 37px, transparent 38px),
+        repeating-linear-gradient(to bottom, transparent 0 25px, #c9d8e8 26px);
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      color: #1d1d1d;
+    }
+
+    .sheet {
+      max-width: 580px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #1d1d1d;
+      padding: 18px 20px 24px 36px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 6px 0;
+      text-decoration: underline wavy #7c3aed;
+    }
+
+    .intro {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 12px 0;
+    }
+
+    .read-box {
+      border-left: 3px solid #1d1d1d;
+      background: #f5f3ff;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .read-box p {
+      margin: 0 0 8px 0;
+    }
+
+    .read-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sliders {
+      border: 2px solid #1d1d1d;
+      background: #fffdf5;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .s-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #1d1d1d;
+      cursor: pointer;
+    }
+
+    .mini {
+      border: 2px solid #1d1d1d;
+      background: #fffef9;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .mini h2 {
+      font-size: 16px;
+      margin: 0 0 6px 0;
+    }
+
+    .mini-read {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #333;
+      margin: 0 0 8px 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      border: 2px solid #1d1d1d;
+      background: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .reflex-pad {
+      width: 100%;
+      padding: 26px 12px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: bold;
+      border: 2.5px solid #1d1d1d;
+      background: #e5e7eb;
+      color: #1d1d1d;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .reflex-pad.waiting {
+      background: #fde68a;
+    }
+
+    .reflex-pad.ready {
+      background: #86efac;
+    }
+
+    .reflex-pad.early {
+      background: #fca5a5;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    button.small-btn {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 10px;
+      border: 2px solid #1d1d1d;
+      background: #ffe599;
+      cursor: pointer;
+    }
+
+    button.small-btn:active {
+      transform: translate(1px, 2px);
+    }
+
+    .say {
+      font-size: 13px;
+      background: #f5f3ff;
+      border-left: 3px solid #1d1d1d;
+      padding: 6px 8px;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin: 10px 0 12px 0;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1.5px solid #1d1d1d;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #ddd6fe;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #444;
+      border-top: 1px dashed #888;
+      padding-top: 8px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>how does sleep change your workout?</h1>
+    <p class="intro">
+      Training isn't just what happens on the mat. Slide your sleep hours below and try the
+      reaction tap test to see how a tired brain slows down your body.
+    </p>
+
+    <div class="read-box">
+      <p><b>why sleep actually builds strength:</b> during deep sleep, your body releases <i>growth hormone</i>, which repairs tiny tears in your muscles from practice. Less sleep means slower recovery.</p>
+      <p><b>why reaction time matters:</b> in Taekwondo (or any sport), your brain has to see a kick coming and tell your feet to move. Sleep deprivation slows down those nerve signals, making you react a split second late.</p>
+    </div>
+
+    <div class="sliders">
+      <div class="s-top">
+        <label for="sleepSlider">hours of sleep last night</label>
+        <b id="sleepLbl">7 hrs</b>
+      </div>
+      <input id="sleepSlider" type="range" min="3" max="10" value="7">
+    </div>
+
+    <div class="mini">
+      <h2>1. battery &amp; recovery sketch</h2>
+      <p class="mini-read">
+        drag the slider from 3 hours to 10 hours. notice how both your body battery (muscle repair)
+        and brain focus change at the same time.
+      </p>
+      <canvas id="board" width="490" height="165"></canvas>
+      <div class="say" id="sleepMsg">7 hrs: pretty solid! Muscles repaired well and brain is mostly awake.</div>
+    </div>
+
+    <div class="mini">
+      <h2>2. reaction speed test (super simple!)</h2>
+      <p class="mini-read">
+        hit <b>START</b>. wait until the box turns <b>GREEN ("TAP NOW!")</b>, then tap it as fast as
+        you can. this shows your real reaction time in milliseconds (1000 ms = 1 second).
+      </p>
+      <button id="reflexBtn" class="reflex-pad" type="button">CLICK TO START</button>
+      <div class="btns">
+        <button id="resetScore" class="small-btn" type="button">clear best score</button>
+      </div>
+      <div class="say" id="reflexMsg">last: -- ms | best: -- ms</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>sleep amount</th>
+          <th>muscle repair</th>
+          <th>reaction &amp; focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3–5 hours</td>
+          <td>low (less deep sleep)</td>
+          <td>slow signals, easy to get annoyed</td>
+        </tr>
+        <tr>
+          <td>6–7 hours</td>
+          <td>okay, a bit rushed</td>
+          <td>fine at first, tired by round 3</td>
+        </tr>
+        <tr>
+          <td>8–10 hours</td>
+          <td>strong recovery</td>
+          <td>sharp timing and better balance</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      science fact: teens (ages 13–18) actually need about 8–10 hours of sleep a night for healthy
+      brain and muscle growth. Staying up late scrolling hurts your next day's kicks more than you think!
+    </div>
+  </div>
+
+  <script>
+    const c = document.getElementById("board");
+    const ctx = c.getContext("2d");
+    const sleepSlider = document.getElementById("sleepSlider");
+    const sleepLbl = document.getElementById("sleepLbl");
+    const sleepMsg = document.getElementById("sleepMsg");
+
+    const reflexBtn = document.getElementById("reflexBtn");
+    const reflexMsg = document.getElementById("reflexMsg");
+    const resetScore = document.getElementById("resetScore");
+
+    let hours = 7;
+
+    function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      // battery on the left
+      ctx.strokeStyle = "#1d1d1d";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(32, 42, 120, 62);
+      ctx.fillStyle = "#1d1d1d";
+      ctx.fillRect(152, 58, 10, 30);
+
+      let pct = (hours - 2) / 8; // 0.125 to 1
+      let fillW = Math.max(10, Math.round(pct * 112));
+      ctx.fillStyle = hours <= 5 ? "#fca5a5" : hours <= 7 ? "#fde047" : "#86efac";
+      ctx.fillRect(36, 46, fillW, 54);
+
+      ctx.fillStyle = "#1d1d1d";
+      ctx.font = "13px 'Comic Sans MS', cursive";
+      ctx.fillText("body battery: " + Math.round(pct * 100) + "%", 32, 128);
+
+      // little stick info in middle
+      let repair = hours <= 5 ? "slow" : hours <= 7 ? "medium" : "strong";
+      let focus = hours <= 5 ? "fuzzy" : hours <= 7 ? "okay" : "sharp";
+      ctx.fillText("repair: " + repair, 195, 62);
+      ctx.fillText("brain: " + focus, 195, 86);
+      ctx.fillText("risk of slip: " + (hours <= 5 ? "higher" : "lower"), 195, 110);
+
+      // simple face on the right
+      let gx = 395;
+      let gy = 76;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 28, 0, Math.PI * 2);
+      ctx.fillStyle = hours <= 5 ? "#e5e7eb" : hours <= 7 ? "#fffbeb" : "#fef08a";
+      ctx.fill();
+      ctx.stroke();
+
+      // eyes + zzz
+      ctx.font = "14px sans-serif";
+      if (hours <= 5) {
+        ctx.fillText("-   -", gx - 14, gy - 2);
+        ctx.fillText("___", gx - 11, gy + 14);
+        ctx.font = "13px 'Comic Sans MS', cursive";
+        ctx.fillText("Zzz...", gx + 28, gy - 18);
+      } else if (hours <= 7) {
+        ctx.fillText(".   .", gx - 12, gy - 2);
+        ctx.fillText(" - ", gx - 9, gy + 14);
+      } else {
+        ctx.fillText("^   ^", gx - 15, gy - 2);
+        ctx.fillText(" U ", gx - 10, gy + 14);
+        ctx.font = "14px 'Comic Sans MS', cursive";
+        ctx.fillText("!", gx + 32, gy - 16);
+      }
+    }
+
+    function updateSleep() {
+      hours = Number(sleepSlider.value);
+      sleepLbl.textContent = hours + " hrs";
+      if (hours <= 4) {
+        sleepMsg.textContent = hours + " hrs: running on fumes! Deep sleep was cut short, so muscles stay sore and reaction speed drops.";
+      } else if (hours <= 6) {
+        sleepMsg.textContent = hours + " hrs: doable, but your brain has to work harder to keep balance and focus in round 3.";
+      } else if (hours <= 7) {
+        sleepMsg.textContent = hours + " hrs: pretty solid! Muscles repaired okay and brain is mostly awake.";
+      } else {
+        sleepMsg.textContent = hours + " hrs: peak recovery zone! Plenty of deep sleep for growth hormone and quick reflexes.";
+      }
+      draw();
+    }
+
+    sleepSlider.addEventListener("input", updateSleep);
+    updateSleep();
+
+    // super simple reaction game
+    let state = "idle"; // idle, waiting, ready
+    let timerId = null;
+    let startTime = 0;
+    let bestTime = null;
+
+    reflexBtn.addEventListener("click", function () {
+      if (state === "idle") {
+        state = "waiting";
+        reflexBtn.className = "reflex-pad waiting";
+        reflexBtn.textContent = "WAIT FOR GREEN...";
+
+        // extra slight delay if slider is low? No, keep it real so it's fair!
+        let delay = 1200 + Math.floor(Math.random() * 2300);
+        timerId = setTimeout(function () {
+          state = "ready";
+          startTime = Date.now();
+          reflexBtn.className = "reflex-pad ready";
+          reflexBtn.textContent = "TAP NOW!";
+        }, delay);
+      } else if (state === "waiting") {
+        clearTimeout(timerId);
+        state = "idle";
+        reflexBtn.className = "reflex-pad early";
+        reflexBtn.textContent = "TOO EARLY! CLICK TO TRY AGAIN";
+      } else if (state === "ready") {
+        let diff = Date.now() - startTime;
+        state = "idle";
+        if (bestTime === null || diff < bestTime) bestTime = diff;
+
+        let tip = diff < 280 ? "super sharp!" : diff < 400 ? "nice timing!" : "a bit sleepy today?";
+        reflexBtn.className = "reflex-pad";
+        reflexBtn.textContent = diff + " ms — CLICK TO PLAY AGAIN";
+        reflexMsg.textContent = "last: " + diff + " ms (" + tip + ") | best: " + bestTime + " ms";
+      }
+    });
+
+    resetScore.addEventListener("click", function () {
+      bestTime = null;
+      reflexMsg.textContent = "last: -- ms | best: -- ms";
+    });
+  </script>
+</body>
+</html>
